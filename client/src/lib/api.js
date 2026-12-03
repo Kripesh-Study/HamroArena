@@ -1,5 +1,8 @@
 import axios from 'axios';
-const baseURL = import.meta.env?.VITE_API_URL || 'http://localhost:5000/api/v1';
+// Default is a relative path: in local dev and Codespaces the Vite
+// proxy forwards /api to the backend on port 5000. Production builds
+// set VITE_API_URL to the real API address.
+const baseURL = import.meta.env?.VITE_API_URL || '/api/v1';
 export const api = axios.create({ baseURL, withCredentials: true });
 api.interceptors.request.use((cfg) => { const t = localStorage.getItem('hamroarena_token'); if (t)
     cfg.headers.Authorization = `Bearer ${t}`; return cfg; });

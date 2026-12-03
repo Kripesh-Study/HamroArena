@@ -66,21 +66,28 @@ No containers are needed: run the API and web client with npm as above. For a pe
 ## Edit & run in VS Code in your browser (GitHub Codespaces)
 
 Want a real VS Code editor with a terminal, without installing anything?
+This repository is Codespaces-ready: setup runs automatically.
 
-1. Create a free GitHub account, then create a new repository named
-   `hamroarena-mern`.
-2. Upload this project's files to the repository (GitHub → Add file →
-   Upload files; skip `node_modules` and `dist` if present).
-3. On the repository page, click **Code → Codespaces → Create codespace**.
-   VS Code opens in your browser with this code.
-4. In the Codespaces terminal, run the Quickstart commands above
-   (backend terminal: `npm run dev:seeded`; second terminal for the
-   frontend: `npm run dev`). Codespaces forwards ports 5000 and 5173 —
-   open the forwarded 5173 link to use the site.
+1. On the repository page, click **Code → Codespaces → Create codespace**.
+   VS Code opens in your browser and installs everything for you
+   (first time takes a few minutes — watch the terminal finish).
+2. Start the site: **Terminal → Run Task → Start HamroArena**.
+   This starts the server (port 5000) and the website (port 5173).
+   Manual alternative — two terminals:
+   `cd server && npm run dev` and `cd client && npm run dev`.
+3. Open the **Ports** tab and click the globe icon next to port **5173**
+   (or the preview popup). The site opens in your browser — sign in
+   with the demo accounts above and test a booking with the demo card
+   `4242 4242 4242 4242`.
 
-Codespaces free hours are limited per month; stop the codespace when
-you finish. Secrets (eSewa keys, JWT secret, Atlas URI) go in
-`server/.env` inside the codespace only — never commit `.env` to GitHub.
+How it works: the website calls the API through the same address
+(Vite `/api` proxy), so no URL settings are needed in Codespaces.
+Demo-card testing is enabled by the automatic setup; eSewa's return
+redirect needs a public API address, so test payments with the demo
+card here. Codespaces free hours are limited per month — stop the
+codespace when you finish (Codespaces page → ⋯ → Stop). Secrets
+(eSewa keys, JWT secret, Atlas URI) go in `server/.env` inside the
+codespace only — never commit `.env` to GitHub.
 
 ## How booking safety works
 

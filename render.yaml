@@ -1,0 +1,53 @@
+# HamroArena API on Render (Blueprint).
+# Deploy: Render dashboard -> New -> Blueprint -> select this repo.
+# Render prompts for every `sync: false` variable below; secrets are
+# entered in Render only, never committed. NODE_ENV=production makes
+# the API refuse to boot until JWT_SECRET (32+ random chars) and
+# MONGODB_URI are set, so a half-configured deploy fails loudly
+# instead of running insecurely.
+#
+# Plan note: `free` web services spin down after 15 minutes idle and
+# take ~1 minute to wake. Change plan to `starter` ($7/mo) for an
+# always-on API before taking real bookings.
+services:
+  - type: web
+    name: hamroarena-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SEED_ON_BOOT
+        value: "false"
+      - key: ALLOW_MOCK_PAYMENTS
+        value: "false"
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: ESEWA_ENV
+        value: sandbox
+      - key: ESEWA_PRODUCT_CODE
+        value: EPAYTEST
+      - key: ESEWA_SECRET_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false

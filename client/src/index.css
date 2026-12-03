@@ -1,0 +1,19 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{color-scheme:light}
+html{scroll-behavior:smooth}
+body{@apply bg-slate-50 text-slate-900 antialiased; font-size:17px; line-height:1.6}
+p, li, dd, td, th{line-height:1.6}
+:focus-visible{outline:3px solid #059669; outline-offset:2px; border-radius:6px}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-xl px-5 font-semibold text-base transition disabled:opacity-50 disabled:cursor-not-allowed; min-height:44px}
+.btn-primary{@apply btn bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm}
+.btn-secondary{@apply btn bg-white text-slate-900 border border-slate-400 hover:bg-slate-50}
+.btn-dark{@apply btn bg-slate-900 text-white hover:bg-slate-800}
+.btn-danger{@apply btn bg-red-600 text-white hover:bg-red-700}
+.input{@apply w-full rounded-xl border border-slate-400 bg-white px-4 py-3 text-base text-slate-900 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 outline-none; min-height:44px}
+.label{@apply block text-base font-semibold text-slate-800 mb-1.5}
+.help{@apply text-sm text-slate-600 mt-1}
+.card{@apply bg-white rounded-2xl border border-slate-200 shadow-sm}
+.badge{@apply inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold}
+.skeleton{@apply animate-pulse bg-slate-200 rounded-xl}
+.slot-btn{@apply rounded-xl border-2 p-4 text-left transition; min-height:44px}
+@media print{ .no-print{display:none!important} body{background:#fff} }
